@@ -1,16 +1,22 @@
 export default function StatBar({ label, value, max = 160 }) {
   const segments = 20;
   const segmentWidth = 8;
-  const gap = 2;
+  const gap = 1.5;
+  const barHeight = 14;
+
+  const chartWidth = segments * segmentWidth + (segments - 1) * gap;
 
   const filledSegments = (value / max) * segments;
 
   return (
     <div className="stat">
-      <span className="stat-name">{label}</span>
+      <div className="stat-heading">
+        <span className="stat-name">{label}</span>
+        <span className="stat-value">{value}</span>
+      </div>
 
       <svg
-        viewBox="0 0 198 12"
+        viewBox={`0 0 ${chartWidth} ${barHeight}`}
         className="stat-chart"
         role="img"
         aria-label={`${label}: ${value} on a scale from 0 to ${max}`}
@@ -26,7 +32,7 @@ export default function StatBar({ label, value, max = 160 }) {
                 x={x}
                 y="0"
                 width={segmentWidth}
-                height="12"
+                height={barHeight}
                 fill="currentColor"
                 opacity="0.15"
               />
@@ -35,15 +41,13 @@ export default function StatBar({ label, value, max = 160 }) {
                 x={x}
                 y="0"
                 width={segmentWidth * fill}
-                height="12"
+                height={barHeight}
                 fill="currentColor"
               />
             </g>
           );
         })}
       </svg>
-
-      <span className="stat-value">{value}</span>
     </div>
   );
 }
