@@ -465,3 +465,23 @@ main {
     transform: none;
   }
 }
+
+.card-header {
+  position: relative;
+  z-index: 2;
+}
+
+.favorite-button {
+  position: relative;
+  z-index: 3;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.background-number {
+  pointer-events: none;
+}
+
+.favorite-button[aria-pressed="true"] {
+  color: #e94032;
+}
