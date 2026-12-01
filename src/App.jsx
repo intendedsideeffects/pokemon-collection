@@ -60,16 +60,8 @@ export default function App() {
 
       <header className="hero">
         <div className="hero-content">
-          <p className="hero-eyebrow">THE ORIGINAL COLLECTION</p>
-
           <h1 lang="ja">ポケットモンスター</h1>
-
           <p className="hero-subtitle">POKÉMON INDEX.</p>
-
-          <div className="hero-bottom">
-            <span>{pokemons.length} CHARACTERS</span>
-            <span>{types.length - 1} TYPES</span>
-          </div>
         </div>
 
         <div className="hero-graphic" aria-hidden="true">
@@ -82,7 +74,6 @@ export default function App() {
               stroke="currentColor"
               strokeWidth="18"
             />
-
             <line
               x1="20"
               y1="150"
@@ -91,7 +82,6 @@ export default function App() {
               stroke="currentColor"
               strokeWidth="18"
             />
-
             <circle
               cx="150"
               cy="150"
@@ -101,8 +91,6 @@ export default function App() {
               strokeWidth="18"
             />
           </svg>
-
-          <span lang="ja">ポケットモンスター</span>
         </div>
       </header>
 
