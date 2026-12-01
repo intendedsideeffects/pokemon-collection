@@ -3,10 +3,10 @@
 :root {
   font-family: "Space Grotesk", sans-serif;
 
-  --background: #f5f2e9;
-  --ink: #202020;
-  --red: #e94032;
-  --paper: #f5f2e9;
+  --background: #e9e1ce;
+  --ink: #191917;
+  --red: #b63a28;
+  --paper: #e9e1ce;
   --mono: "Space Mono", monospace;
   --japanese: "Noto Sans JP", sans-serif;
 
@@ -41,6 +41,6 @@ select:focus-visible {
 }
 
 ::selection {
-  color: white;
+  color: var(--paper);
   background: var(--red);
 }
