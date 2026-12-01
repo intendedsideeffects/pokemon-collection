@@ -588,7 +588,7 @@ main {
 }
 
 .hero-graphic svg {
-  max-width: 180px;
+  max-width: 150px;
 }
 
 .hero-graphic span {
@@ -630,5 +630,23 @@ main {
 
   .masthead span:first-child {
     font-size: 14px;
+  }
+}
+
+@media (min-width: 1300px) {
+  .pokemon-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1300px) {
+  main {
+    max-width: 1480px;
+    padding: 40px 64px;
+  }
+
+  .pokemon-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 20px;
   }
 }
