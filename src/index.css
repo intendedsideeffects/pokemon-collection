@@ -36,8 +36,8 @@ select {
 
 button:focus-visible,
 select:focus-visible {
-  outline: 3px solid var(--red);
-  outline-offset: 4px;
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
 }
 
 ::selection {

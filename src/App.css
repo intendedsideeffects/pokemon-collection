@@ -604,3 +604,31 @@ main {
     font-size: clamp(26px, 7vw, 42px);
   }
 }
+
+/* Black editorial masthead */
+
+.masthead {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 12px 20px;
+  border-bottom: none;
+}
+
+.masthead span:first-child {
+  font-size: 22px;
+  font-weight: 900;
+}
+
+.hero {
+  padding-top: 24px;
+}
+
+@media (max-width: 600px) {
+  .masthead {
+    padding: 10px 12px;
+  }
+
+  .masthead span:first-child {
+    font-size: 14px;
+  }
+}
