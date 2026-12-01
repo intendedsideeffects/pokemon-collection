@@ -1,16 +1,73 @@
-# React + Vite
+# ポケットモンスター / Pokémon Index
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+An interactive Pokémon collection inspired by vintage Japanese graphic design, combining character illustration, typography and data visualization.
 
-Currently, two official plugins are available:
+[Explore the live project](https://intendedsideeffects.github.io/pokemon-collection/)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## About the Project
 
-## React Compiler
+This project was created as part of the React Foundations module of the D3 + React course by React Graph Gallery.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+The goal was to build an interactive collection while exploring React fundamentals, component-based architecture and state management.
 
-## Expanding the Oxlint configuration
+## Design Concept
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+The visual identity draws inspiration from vintage Japanese posters and editorial design.
+
+- Muted, type-specific color palette
+- Bold Japanese typography paired with English character names
+- Geometric compositions and circular backgrounds
+- Minimalist interface with a structured card layout
+- Custom segmented bar charts with a consistent scale for visual comparison
+
+The intention was to create something closer to an illustrated character catalogue than a conventional Pokémon application.
+
+## Features
+
+- Collection of 20 Pokémon across 10 types
+- Interactive filtering by Pokémon type
+- Sorting by name, HP and attack
+- Favorite selection with persistent local storage
+- Custom SVG visualizations for HP and attack statistics
+- Responsive layout for desktop, tablet and mobile
+- Keyboard-accessible controls and reduced-motion support
+
+## Built With
+
+- React
+- JavaScript
+- Vite
+- CSS
+- SVG
+- Local Storage
+- GitHub Pages
+
+## Run Locally
+
+Clone the repository:
+
+```bash
+git clone https://github.com/intendedsideeffects/pokemon-collection.git
+cd pokemon-collection
+```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Start the development server:
+
+```bash
+npm run dev
+```
+
+## Credits
+
+- Pokémon artwork provided via [PokéAPI](https://pokeapi.co/)
+- Typography: Noto Sans JP, Space Grotesk and Space Mono
+- Learning resources: [React Graph Gallery](https://www.react-graph-gallery.com/)
+
+This is a non-commercial educational project. Pokémon characters and artwork belong to their respective rights holders.
+
