@@ -161,16 +161,16 @@ main {
 }
 
 .type-swatch {
-  display: inline-block;
-  flex-shrink: 0;
-  width: 10px;
-  height: 10px;
-  background: var(--filter-color);
-  border: 1px solid var(--ink);
+  display: none;
 }
 
 .type-filter:hover:not(.active) {
-  box-shadow: inset 0 -3px 0 var(--filter-color);
+  background: var(--filter-color);
+}
+
+.type-filter:first-child:hover {
+  background: var(--ink);
+  color: var(--paper);
 }
 
 .type-filter.active {
