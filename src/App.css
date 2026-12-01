@@ -558,3 +558,49 @@ main {
     transform: none;
   }
 }
+
+.hero {
+  padding: 24px 0;
+  grid-template-columns: minmax(0, 1fr) 22%;
+}
+
+.hero h1 {
+  font-family: var(--japanese);
+  font-size: clamp(28px, 5vw, 88px);
+  font-weight: 900;
+  letter-spacing: -0.07em;
+  line-height: 1.2;
+}
+
+.hero-subtitle {
+  font-size: clamp(18px, 2.5vw, 38px);
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  margin: 12px 0 0;
+}
+
+.hero-eyebrow {
+  margin-bottom: 16px;
+}
+
+.hero-bottom {
+  margin-top: 20px;
+}
+
+.hero-graphic svg {
+  max-width: 180px;
+}
+
+.hero-graphic span {
+  display: none;
+}
+
+@media (max-width: 600px) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+
+  .hero h1 {
+    font-size: clamp(26px, 7vw, 42px);
+  }
+}

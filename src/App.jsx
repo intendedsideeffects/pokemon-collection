@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { pokemons } from "./data/pokemons";
 import { typeColors } from "./data/typeColors";
 import PokemonCard from "./components/PokemonCard";
@@ -6,9 +6,21 @@ import "./App.css";
 
 export default function App() {
   const [selectedType, setSelectedType] = useState("All");
-  const [favorites, setFavorites] = useState([]);
+  const [favorites, setFavorites] = useState(() => {
+    try {
+      const saved = localStorage.getItem("pokemon-favorites");
+      const parsed = JSON.parse(saved);
+      return Array.isArray(parsed) ? parsed : [];
+    } catch {
+      return [];
+    }
+  });
   const [showFavorites, setShowFavorites] = useState(false);
   const [sortBy, setSortBy] = useState("default");
+
+  useEffect(() => {
+    localStorage.setItem("pokemon-favorites", JSON.stringify(favorites));
+  }, [favorites]);
 
   const types = ["All", ...new Set(pokemons.map((p) => p.type))];
 
@@ -44,11 +56,9 @@ export default function App() {
         <div className="hero-content">
           <p className="hero-eyebrow">THE ORIGINAL COLLECTION</p>
 
-          <h1>
-            POKÉMON
-            <br />
-            INDEX.
-          </h1>
+          <h1 lang="ja">ポケットモンスター</h1>
+
+          <p className="hero-subtitle">POKÉMON INDEX.</p>
 
           <div className="hero-bottom">
             <span>{pokemons.length} CHARACTERS</span>
