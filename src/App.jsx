@@ -6,6 +6,7 @@ import "./App.css";
 
 export default function App() {
   const [selectedType, setSelectedType] = useState("All");
+
   const [favorites, setFavorites] = useState(() => {
     try {
       const saved = localStorage.getItem("pokemon-favorites");
@@ -15,6 +16,7 @@ export default function App() {
       return [];
     }
   });
+
   const [showFavorites, setShowFavorites] = useState(false);
   const [sortBy, setSortBy] = useState("default");
 
@@ -47,10 +49,14 @@ export default function App() {
 
   return (
     <main>
+      {/* MASTHEAD */}
+
       <div className="masthead">
         <span lang="ja">ポケモン図鑑</span>
         <span>Character collection / Vol. 01</span>
       </div>
+
+      {/* HERO */}
 
       <header className="hero">
         <div className="hero-content">
@@ -76,6 +82,7 @@ export default function App() {
               stroke="currentColor"
               strokeWidth="18"
             />
+
             <line
               x1="20"
               y1="150"
@@ -84,6 +91,7 @@ export default function App() {
               stroke="currentColor"
               strokeWidth="18"
             />
+
             <circle
               cx="150"
               cy="150"
@@ -98,11 +106,15 @@ export default function App() {
         </div>
       </header>
 
+      {/* COLLECTION CONTROLS */}
+
       <section className="controls">
         <div className="section-heading">
           <h2>01 / COLLECTION</h2>
           <span lang="ja">コレクション</span>
         </div>
+
+        {/* TYPE FILTERS AND COLOR LEGEND */}
 
         <div className="type-filters">
           {types.map((type) => (
@@ -115,10 +127,16 @@ export default function App() {
               onClick={() => setSelectedType(type)}
               aria-pressed={selectedType === type}
             >
+              {type !== "All" && (
+                <span className="type-swatch" aria-hidden="true" />
+              )}
+
               {type}
             </button>
           ))}
         </div>
+
+        {/* TOOLBAR */}
 
         <div className="toolbar">
           <span className="result-count">
@@ -143,12 +161,15 @@ export default function App() {
               className={`favorites-filter ${showFavorites ? "active" : ""}`}
               onClick={() => setShowFavorites((prev) => !prev)}
               aria-pressed={showFavorites}
+              aria-label={`Show favorites (${favorites.length})`}
             >
               {showFavorites ? "♥" : "♡"} {favorites.length}
             </button>
           </div>
         </div>
       </section>
+
+      {/* POKEMON COLLECTION */}
 
       <div className="pokemon-grid">
         {sortedPokemons.map((pokemon) => (
@@ -161,9 +182,13 @@ export default function App() {
         ))}
       </div>
 
+      {/* EMPTY STATE */}
+
       {sortedPokemons.length === 0 && (
         <div className="empty-state">NO CHARACTERS FOUND.</div>
       )}
+
+      {/* FOOTER */}
 
       <footer className="footer">
         <span>POKÉMON INDEX / VOL. 01</span>

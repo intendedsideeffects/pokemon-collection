@@ -2,7 +2,7 @@ export default function StatBar({ label, value, max = 160 }) {
   const segments = 20;
   const segmentWidth = 8;
   const gap = 1.5;
-  const barHeight = 18;
+  const barHeight = 14;
 
   const chartWidth = segments * segmentWidth + (segments - 1) * gap;
 
@@ -10,7 +10,10 @@ export default function StatBar({ label, value, max = 160 }) {
 
   return (
     <div className="stat">
-      <span className="stat-name">{label}</span>
+      <div className="stat-heading">
+        <span className="stat-name">{label}</span>
+        <span className="stat-value">{value}</span>
+      </div>
 
       <svg
         viewBox={`0 0 ${chartWidth} ${barHeight}`}
@@ -45,8 +48,6 @@ export default function StatBar({ label, value, max = 160 }) {
           );
         })}
       </svg>
-
-      <span className="stat-value">{value}</span>
     </div>
   );
 }

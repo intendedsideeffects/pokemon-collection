@@ -3,7 +3,7 @@
 ======================================== */
 
 main {
-  max-width: 1600px;
+  max-width: 1480px;
   margin: 0 auto;
   padding: 32px 48px;
 }
@@ -17,8 +17,9 @@ main {
   justify-content: space-between;
   align-items: center;
   gap: 16px;
-  padding-bottom: 16px;
-  border-bottom: 4px solid var(--ink);
+  padding: 10px 20px;
+  background: var(--ink);
+  color: var(--paper);
   font-family: var(--mono);
   font-size: 11px;
   text-transform: uppercase;
@@ -36,10 +37,10 @@ main {
 
 .hero {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 28%;
+  grid-template-columns: minmax(0, 1fr) 22%;
   align-items: center;
   gap: 24px;
-  padding: 40px 0;
+  padding: 18px 0 20px;
   background: var(--paper);
   color: var(--ink);
   overflow: hidden;
@@ -51,22 +52,30 @@ main {
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 2px;
-  margin: 0 0 24px;
+  margin: 0 0 12px;
 }
 
 .hero h1 {
-  font-size: clamp(44px, 8.5vw, 140px);
-  font-weight: 700;
-  letter-spacing: -0.075em;
-  line-height: 0.85;
+  font-family: var(--japanese);
+  font-size: clamp(28px, 4.5vw, 76px);
+  font-weight: 900;
+  letter-spacing: -0.07em;
+  line-height: 1.15;
   margin: 0;
+}
+
+.hero-subtitle {
+  font-size: clamp(18px, 2.2vw, 34px);
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  margin: 8px 0 0;
 }
 
 .hero-bottom {
   display: flex;
   flex-wrap: wrap;
   gap: 24px;
-  margin-top: 32px;
+  margin-top: 16px;
   font-family: var(--mono);
   font-size: 12px;
   font-weight: 700;
@@ -74,15 +83,14 @@ main {
 
 .hero-graphic {
   display: flex;
-  flex-direction: column;
   align-items: center;
-  gap: 20px;
+  justify-content: center;
 }
 
 .hero-graphic svg {
   display: block;
   width: 100%;
-  max-width: 280px;
+  max-width: 150px;
   height: auto;
   transform: rotate(-15deg);
   background: var(--red);
@@ -91,9 +99,7 @@ main {
 }
 
 .hero-graphic span {
-  font-family: var(--japanese);
-  font-weight: 900;
-  font-size: clamp(12px, 1.8vw, 24px);
+  display: none;
 }
 
 /* ========================================
@@ -101,7 +107,7 @@ main {
 ======================================== */
 
 .controls {
-  margin-top: 32px;
+  margin-top: 20px;
 }
 
 .section-heading {
@@ -110,8 +116,8 @@ main {
   align-items: center;
   gap: 16px;
   border-bottom: 2px solid var(--ink);
-  padding: 12px 0;
-  margin-bottom: 20px;
+  padding: 8px 0;
+  margin-bottom: 14px;
 }
 
 .section-heading h2 {
@@ -127,7 +133,7 @@ main {
 }
 
 /* ========================================
-   TYPE FILTERS
+   TYPE FILTERS AND COLOR LEGEND
 ======================================== */
 
 .type-filters {
@@ -137,28 +143,43 @@ main {
 }
 
 .type-filter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
   border: 1px solid var(--ink);
   border-radius: 0;
   background: transparent;
-  padding: 10px 16px;
+  padding: 9px 12px;
   font-family: var(--mono);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   text-transform: uppercase;
-  transition: background 0.15s ease;
+  transition:
+    background 0.15s ease,
+    box-shadow 0.15s ease;
 }
 
-.type-filter:hover {
+.type-swatch {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 10px;
+  height: 10px;
   background: var(--filter-color);
+  border: 1px solid var(--ink);
 }
 
-.type-filter:first-child:hover {
-  color: var(--paper);
+.type-filter:hover:not(.active) {
+  box-shadow: inset 0 -3px 0 var(--filter-color);
 }
 
 .type-filter.active {
   background: var(--ink);
   color: var(--paper);
+}
+
+.type-filter.active .type-swatch {
+  border-color: var(--paper);
 }
 
 /* ========================================
@@ -170,13 +191,14 @@ main {
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
-  gap: 16px;
-  padding: 20px 0;
+  gap: 12px;
+  padding: 14px 0;
 }
 
 .result-count {
   font-family: var(--mono);
-  font-size: 11px;
+  font-size: 12px;
+  font-weight: 400;
 }
 
 .toolbar-actions {
@@ -189,9 +211,9 @@ main {
   border: 1px solid var(--ink);
   border-radius: 0;
   background: transparent;
-  padding: 10px 14px;
+  padding: 9px 12px;
   font-family: var(--mono);
-  font-size: 11px;
+  font-size: 12px;
   text-transform: uppercase;
 }
 
@@ -208,7 +230,7 @@ main {
 .pokemon-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
-  gap: 12px;
+  gap: 16px;
 }
 
 /* ========================================
@@ -223,6 +245,7 @@ main {
   overflow: hidden;
   display: flex;
   flex-direction: column;
+  min-width: 0;
 }
 
 .card-header {
@@ -235,7 +258,7 @@ main {
 
 .pokemon-id {
   font-family: var(--mono);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
 }
 
@@ -271,7 +294,7 @@ main {
 
 .pokemon-image {
   position: relative;
-  height: 240px;
+  height: 210px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -279,8 +302,6 @@ main {
   background: transparent;
   overflow: visible;
 }
-
-/* Black geometric circle */
 
 .pokemon-image::before {
   content: "";
@@ -294,13 +315,9 @@ main {
   pointer-events: none;
 }
 
-/* Hide the previous background number */
-
 .background-number {
   display: none;
 }
-
-/* Transparent Pokemon illustration */
 
 .pokemon-image img {
   display: block;
@@ -322,8 +339,8 @@ main {
 ======================================== */
 
 .pokemon-info {
-  margin-top: 8px;
-  margin-bottom: 16px;
+  margin-top: 6px;
+  margin-bottom: 12px;
   display: flex;
   flex-direction: column-reverse;
   gap: 4px;
@@ -357,7 +374,7 @@ main {
   border-top: 2px solid var(--ink);
   padding: 10px 0 0;
   font-family: var(--mono);
-  font-size: 10px;
+  font-size: 11px;
   text-transform: uppercase;
 }
 
@@ -378,36 +395,44 @@ main {
 }
 
 .stat {
-  display: grid;
-  grid-template-columns: 28px minmax(0, 1fr) 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+}
+
+.stat-heading {
+  display: flex;
+  justify-content: space-between;
   align-items: center;
-  gap: 8px;
 }
 
 .stat-name,
 .stat-value {
   font-family: var(--mono);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
 }
 
 .stat-value {
   text-align: right;
+  font-variant-numeric: tabular-nums;
 }
 
 .stat-chart {
   display: block;
   width: 100%;
+  height: auto;
   color: var(--ink);
 }
 
 .stat-axis {
   display: flex;
   justify-content: space-between;
-  margin: 6px 36px 0;
+  margin: 4px 0 0;
   font-family: var(--mono);
-  font-size: 9px;
-  opacity: 0.65;
+  font-size: 10px;
+  opacity: 1;
 }
 
 /* ========================================
@@ -434,7 +459,22 @@ main {
   padding: 20px 0;
   border-top: 4px solid var(--ink);
   font-family: var(--mono);
-  font-size: 10px;
+  font-size: 11px;
+}
+
+/* ========================================
+   LARGE DESKTOP
+======================================== */
+
+@media (min-width: 1300px) {
+  main {
+    padding: 32px 64px;
+  }
+
+  .pokemon-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 20px;
+  }
 }
 
 /* ========================================
@@ -446,12 +486,8 @@ main {
     padding: 24px;
   }
 
-  .hero {
-    padding: 28px 0;
-  }
-
   .hero h1 {
-    font-size: clamp(44px, 9vw, 90px);
+    font-size: clamp(28px, 5.5vw, 50px);
   }
 }
 
@@ -464,20 +500,8 @@ main {
     padding: 16px;
   }
 
-  .hero {
-    grid-template-columns: 1fr;
-    padding: 24px 0;
-  }
-
-  .hero h1 {
-    font-size: clamp(36px, 11vw, 66px);
-  }
-
-  .hero-graphic {
-    display: none;
-  }
-
   .masthead {
+    padding: 10px 12px;
     font-size: 8px;
   }
 
@@ -485,8 +509,42 @@ main {
     font-size: 14px;
   }
 
+  .hero {
+    grid-template-columns: 1fr;
+    padding: 20px 0;
+  }
+
+  .hero h1 {
+    font-size: clamp(26px, 7vw, 42px);
+  }
+
+  .hero-graphic {
+    display: none;
+  }
+
   .hero-eyebrow,
   .hero-bottom {
+    font-size: 10px;
+  }
+
+  .controls {
+    margin-top: 16px;
+  }
+
+  .type-filter {
+    padding: 8px;
+    font-size: 10px;
+    gap: 5px;
+  }
+
+  .type-swatch {
+    width: 8px;
+    height: 8px;
+  }
+
+  .result-count,
+  .toolbar select,
+  .favorites-filter {
     font-size: 10px;
   }
 
@@ -515,24 +573,22 @@ main {
     font-size: 13px;
   }
 
-  .stat {
-    grid-template-columns: 22px minmax(0, 1fr) 22px;
-    gap: 4px;
+  .pokemon-id,
+  .pokemon-type {
+    font-size: 10px;
+  }
+
+  .pokemon-stats {
+    gap: 10px;
   }
 
   .stat-name,
   .stat-value {
-    font-size: 9px;
+    font-size: 11px;
   }
 
   .stat-axis {
-    margin-left: 26px;
-    margin-right: 26px;
-  }
-
-  .type-filter {
-    padding: 8px 10px;
-    font-size: 10px;
+    font-size: 9px;
   }
 }
 
@@ -556,97 +612,5 @@ main {
   .pokemon-card:hover .pokemon-image img,
   .favorite-button:hover {
     transform: none;
-  }
-}
-
-.hero {
-  padding: 24px 0;
-  grid-template-columns: minmax(0, 1fr) 22%;
-}
-
-.hero h1 {
-  font-family: var(--japanese);
-  font-size: clamp(28px, 5vw, 88px);
-  font-weight: 900;
-  letter-spacing: -0.07em;
-  line-height: 1.2;
-}
-
-.hero-subtitle {
-  font-size: clamp(18px, 2.5vw, 38px);
-  font-weight: 700;
-  letter-spacing: 0.18em;
-  margin: 12px 0 0;
-}
-
-.hero-eyebrow {
-  margin-bottom: 16px;
-}
-
-.hero-bottom {
-  margin-top: 20px;
-}
-
-.hero-graphic svg {
-  max-width: 150px;
-}
-
-.hero-graphic span {
-  display: none;
-}
-
-@media (max-width: 600px) {
-  .hero {
-    grid-template-columns: 1fr;
-  }
-
-  .hero h1 {
-    font-size: clamp(26px, 7vw, 42px);
-  }
-}
-
-/* Black editorial masthead */
-
-.masthead {
-  background: var(--ink);
-  color: var(--paper);
-  padding: 12px 20px;
-  border-bottom: none;
-}
-
-.masthead span:first-child {
-  font-size: 22px;
-  font-weight: 900;
-}
-
-.hero {
-  padding-top: 24px;
-}
-
-@media (max-width: 600px) {
-  .masthead {
-    padding: 10px 12px;
-  }
-
-  .masthead span:first-child {
-    font-size: 14px;
-  }
-}
-
-@media (min-width: 1300px) {
-  .pokemon-grid {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-  }
-}
-
-@media (min-width: 1300px) {
-  main {
-    max-width: 1480px;
-    padding: 40px 64px;
-  }
-
-  .pokemon-grid {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 20px;
   }
 }
