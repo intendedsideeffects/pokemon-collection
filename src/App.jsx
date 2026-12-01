@@ -1,19 +1,17 @@
 import { useState } from "react";
 import { pokemons } from "./data/pokemons";
+import { typeColors } from "./data/typeColors";
 import PokemonCard from "./components/PokemonCard";
 import "./App.css";
 
 export default function App() {
-  // State
   const [selectedType, setSelectedType] = useState("All");
   const [favorites, setFavorites] = useState([]);
   const [showFavorites, setShowFavorites] = useState(false);
   const [sortBy, setSortBy] = useState("default");
 
-  // Get unique Pokemon types
   const types = ["All", ...new Set(pokemons.map((p) => p.type))];
 
-  // Toggle favorites
   function toggleFavorite(id) {
     setFavorites((prev) =>
       prev.includes(id)
@@ -22,14 +20,12 @@ export default function App() {
     );
   }
 
-  // Filter Pokemon
   const filteredPokemons = pokemons.filter(
     (p) =>
       (selectedType === "All" || p.type === selectedType) &&
       (!showFavorites || favorites.includes(p.id)),
   );
 
-  // Sort Pokemon
   const sortedPokemons = [...filteredPokemons].sort((a, b) => {
     if (sortBy === "hp") return b.hp - a.hp;
     if (sortBy === "attack") return b.attack - a.attack;
@@ -39,38 +35,111 @@ export default function App() {
 
   return (
     <main>
-      <h1>Pokémon Collection</h1>
-      <p>Explore the Pokémon universe.</p>
+      <div className="masthead">
+        <span lang="ja">ポケモン図鑑</span>
+        <span>Character collection / Vol. 01</span>
+      </div>
 
-      {/* Type filter */}
-      <select
-        value={selectedType}
-        onChange={(e) => setSelectedType(e.target.value)}
-      >
-        {types.map((type) => (
-          <option key={type} value={type}>
-            {type === "All" ? "All types" : type}
-          </option>
-        ))}
-      </select>
+      <header className="hero">
+        <div className="hero-content">
+          <p className="hero-eyebrow">THE ORIGINAL COLLECTION</p>
 
-      {/* Sorting */}
-      <select value={sortBy} onChange={(e) => setSortBy(e.target.value)}>
-        <option value="default">Default order</option>
-        <option value="hp">Highest HP</option>
-        <option value="attack">Highest Attack</option>
-        <option value="name">Name A–Z</option>
-      </select>
+          <h1>
+            POKÉMON
+            <br />
+            INDEX.
+          </h1>
 
-      {/* Favorites filter */}
-      <button onClick={() => setShowFavorites(!showFavorites)}>
-        {showFavorites ? "Show all" : "Show favorites"} ({favorites.length})
-      </button>
+          <div className="hero-bottom">
+            <span>{pokemons.length} CHARACTERS</span>
+            <span>{types.length - 1} TYPES</span>
+          </div>
+        </div>
 
-      {/* Pokemon count */}
-      <p>{sortedPokemons.length} Pokémon</p>
+        <div className="hero-graphic" aria-hidden="true">
+          <svg viewBox="0 0 300 300">
+            <circle
+              cx="150"
+              cy="150"
+              r="130"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="18"
+            />
+            <line
+              x1="20"
+              y1="150"
+              x2="280"
+              y2="150"
+              stroke="currentColor"
+              strokeWidth="18"
+            />
+            <circle
+              cx="150"
+              cy="150"
+              r="43"
+              fill="var(--red)"
+              stroke="currentColor"
+              strokeWidth="18"
+            />
+          </svg>
 
-      {/* Pokemon grid */}
+          <span lang="ja">ポケットモンスター</span>
+        </div>
+      </header>
+
+      <section className="controls">
+        <div className="section-heading">
+          <h2>01 / COLLECTION</h2>
+          <span lang="ja">コレクション</span>
+        </div>
+
+        <div className="type-filters">
+          {types.map((type) => (
+            <button
+              key={type}
+              className={`type-filter ${selectedType === type ? "active" : ""}`}
+              style={{
+                "--filter-color": typeColors[type] || "#202020",
+              }}
+              onClick={() => setSelectedType(type)}
+              aria-pressed={selectedType === type}
+            >
+              {type}
+            </button>
+          ))}
+        </div>
+
+        <div className="toolbar">
+          <span className="result-count">
+            {String(sortedPokemons.length).padStart(2, "0")}
+            {" / "}
+            {pokemons.length} CHARACTERS
+          </span>
+
+          <div className="toolbar-actions">
+            <select
+              aria-label="Sort Pokemon"
+              value={sortBy}
+              onChange={(e) => setSortBy(e.target.value)}
+            >
+              <option value="default">Default order</option>
+              <option value="hp">Highest HP</option>
+              <option value="attack">Highest Attack</option>
+              <option value="name">Name A–Z</option>
+            </select>
+
+            <button
+              className={`favorites-filter ${showFavorites ? "active" : ""}`}
+              onClick={() => setShowFavorites((prev) => !prev)}
+              aria-pressed={showFavorites}
+            >
+              {showFavorites ? "♥" : "♡"} {favorites.length}
+            </button>
+          </div>
+        </div>
+      </section>
+
       <div className="pokemon-grid">
         {sortedPokemons.map((pokemon) => (
           <PokemonCard
@@ -81,6 +150,16 @@ export default function App() {
           />
         ))}
       </div>
+
+      {sortedPokemons.length === 0 && (
+        <div className="empty-state">NO CHARACTERS FOUND.</div>
+      )}
+
+      <footer className="footer">
+        <span>POKÉMON INDEX / VOL. 01</span>
+        <span lang="ja">ポケモン図鑑</span>
+        <span>ARTWORK VIA POKEAPI</span>
+      </footer>
     </main>
   );
 }

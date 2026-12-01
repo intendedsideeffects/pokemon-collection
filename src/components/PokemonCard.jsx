@@ -1,32 +1,61 @@
 import StatBar from "./StatBar";
+import { typeColors } from "../data/typeColors";
+import { japaneseNames } from "../data/japaneseNames";
 
 export default function PokemonCard({ pokemon, isFavorite, onToggleFavorite }) {
+  const color = typeColors[pokemon.type] || "#D5C9B5";
+  const number = String(pokemon.id).padStart(3, "0");
+
   return (
-    <div className="pokemon-card">
-      <span className="pokemon-id">#{String(pokemon.id).padStart(3, "0")}</span>
+    <article className="pokemon-card" style={{ "--type-color": color }}>
+      <div className="card-header">
+        <span className="pokemon-id">FIG. / {number}</span>
 
-      <button
-        className="favorite-button"
-        onClick={onToggleFavorite}
-        aria-label={`Favorite ${pokemon.name}`}
-        aria-pressed={isFavorite}
-      >
-        {isFavorite ? "♥" : "♡"}
-      </button>
+        <button
+          className="favorite-button"
+          onClick={onToggleFavorite}
+          aria-label={`Favorite ${pokemon.name}`}
+          aria-pressed={isFavorite}
+        >
+          {isFavorite ? "♥" : "♡"}
+        </button>
+      </div>
 
-      <img
-        src={`https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${pokemon.id}.png`}
-        alt={pokemon.name}
-      />
+      <div className="pokemon-image">
+        <span className="background-number" aria-hidden="true">
+          {number}
+        </span>
 
-      <h2>{pokemon.name}</h2>
+        <img
+          src={`https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${pokemon.id}.png`}
+          alt={pokemon.name}
+          loading="lazy"
+        />
+      </div>
 
-      <p className="pokemon-type">{pokemon.type}</p>
+      <div className="pokemon-info">
+        <h2>{pokemon.name}</h2>
+
+        <span className="japanese-name" lang="ja">
+          {japaneseNames[pokemon.id]}
+        </span>
+      </div>
+
+      <div className="pokemon-type">
+        <span>TYPE</span>
+        <strong>{pokemon.type}</strong>
+      </div>
 
       <div className="pokemon-stats">
         <StatBar label="HP" value={pokemon.hp} />
-        <StatBar label="Attack" value={pokemon.attack} />
+        <StatBar label="ATK" value={pokemon.attack} />
       </div>
-    </div>
+
+      <div className="stat-axis">
+        <span>0</span>
+        <span>80</span>
+        <span>160</span>
+      </div>
+    </article>
   );
 }
