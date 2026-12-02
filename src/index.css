@@ -3,8 +3,6 @@
 :root {
   --paper: #e9e1ce;
   --ink: #191917;
-  --red: #b63a28;
-
   --mono: "Space Mono", monospace;
   --japanese: "Noto Sans JP", sans-serif;
 
@@ -39,5 +37,5 @@ button:focus-visible {
 
 ::selection {
   color: var(--paper);
-  background: var(--red);
+  background: var(--ink);
 }

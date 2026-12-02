@@ -3,12 +3,12 @@ import { typeColors } from "../data/typeColors";
 import { japaneseNames } from "../data/japaneseNames";
 
 export default function PokemonCard({ pokemon }) {
-  const color = typeColors[pokemon.type] || "#D5C9B5";
+  const color = typeColors[pokemon.type];
   const number = String(pokemon.id).padStart(3, "0");
 
   return (
-    <article className="pokemon-card" style={{ "--type-color": color }}>
-      <span className="pokemon-id">FIG. / {number}</span>
+    <article className="pokemon-card" style={{ backgroundColor: color }}>
+      <span className="pokemon-id">NO. {number}</span>
 
       <div className="pokemon-image">
         <img
@@ -23,7 +23,7 @@ export default function PokemonCard({ pokemon }) {
           {japaneseNames[pokemon.id]}
         </span>
 
-        <h3>{pokemon.name}</h3>
+        <h2>{pokemon.name}</h2>
       </div>
 
       <div className="pokemon-type">
@@ -34,12 +34,12 @@ export default function PokemonCard({ pokemon }) {
       <div className="pokemon-stats">
         <StatBar label="HP" value={pokemon.hp} />
         <StatBar label="ATK" value={pokemon.attack} />
-      </div>
 
-      <div className="stat-axis">
-        <span>0</span>
-        <span>80</span>
-        <span>160</span>
+        <div className="stat-axis">
+          <span>0</span>
+          <span>80</span>
+          <span>160</span>
+        </div>
       </div>
     </article>
   );

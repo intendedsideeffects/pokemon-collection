@@ -17,12 +17,12 @@ export default function App() {
     <main>
       <div className="masthead">
         <span lang="ja">ポケモン図鑑</span>
-        <span>Character collection / Vol. 01</span>
+        <span>CHARACTER COLLECTION / VOL. 01</span>
       </div>
 
       <header className="hero">
         <h1 lang="ja">ポケットモンスター</h1>
-        <p className="hero-subtitle">POKÉMON INDEX.</p>
+        <p>POKÉMON INDEX.</p>
       </header>
 
       <section className="controls">
@@ -35,7 +35,9 @@ export default function App() {
           {types.map((type) => (
             <button
               key={type}
-              className={`type-filter ${selectedType === type ? "active" : ""}`}
+              className={
+                selectedType === type ? "type-filter active" : "type-filter"
+              }
               style={{
                 "--filter-color": typeColors[type] || "#191917",
               }}
@@ -47,11 +49,9 @@ export default function App() {
           ))}
         </div>
 
-        <div className="result-count" aria-live="polite">
-          {String(filteredPokemons.length).padStart(2, "0")}
-          {" / "}
-          {pokemons.length} CHARACTERS
-        </div>
+        <p className="result-count">
+          {filteredPokemons.length} / {pokemons.length} CHARACTERS
+        </p>
       </section>
 
       <div className="pokemon-grid">
