@@ -1,28 +1,23 @@
-/* ========================================
-   MAIN LAYOUT
-======================================== */
+/* PAGE LAYOUT */
 
 main {
-  max-width: 1480px;
+  max-width: 1500px;
   margin: 0 auto;
-  padding: 32px 48px;
+  padding: 28px 72px;
 }
 
-/* ========================================
-   MASTHEAD
-======================================== */
+/* MASTHEAD */
 
 .masthead {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 16px;
-  padding: 10px 20px;
+  padding: 16px 20px;
   background: var(--ink);
   color: var(--paper);
   font-family: var(--mono);
   font-size: 11px;
-  text-transform: uppercase;
 }
 
 .masthead span:first-child {
@@ -31,99 +26,47 @@ main {
   font-weight: 900;
 }
 
-/* ========================================
-   HERO
-======================================== */
+/* HEADER */
 
 .hero {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 22%;
-  align-items: center;
-  gap: 24px;
-  padding: 18px 0 20px;
-  background: var(--paper);
-  color: var(--ink);
-  overflow: hidden;
+  padding: 28px 0;
   border-bottom: 4px solid var(--ink);
 }
 
-.hero-eyebrow {
-  font-family: var(--mono);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 2px;
-  margin: 0 0 12px;
-}
-
 .hero h1 {
+  margin: 0;
   font-family: var(--japanese);
-  font-size: clamp(28px, 4.5vw, 76px);
+  font-size: clamp(32px, 5vw, 88px);
   font-weight: 900;
   letter-spacing: -0.07em;
-  line-height: 1.15;
-  margin: 0;
+  line-height: 1.2;
 }
 
-.hero-subtitle {
-  font-size: clamp(18px, 2.2vw, 34px);
+.hero p {
+  margin: 12px 0 0;
+  font-size: clamp(18px, 2.5vw, 38px);
   font-weight: 700;
   letter-spacing: 0.18em;
-  margin: 8px 0 0;
 }
 
-.hero-bottom {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 24px;
-  margin-top: 16px;
-  font-family: var(--mono);
-  font-size: 12px;
-  font-weight: 700;
-}
-
-.hero-graphic {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.hero-graphic svg {
-  display: block;
-  width: 100%;
-  max-width: 150px;
-  height: auto;
-  transform: rotate(-15deg);
-  background: var(--red);
-  border-radius: 50%;
-  color: var(--ink);
-}
-
-.hero-graphic span {
-  display: none;
-}
-
-/* ========================================
-   COLLECTION CONTROLS
-======================================== */
+/* COLLECTION */
 
 .controls {
-  margin-top: 20px;
+  margin-top: 24px;
 }
 
 .section-heading {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 16px;
-  border-bottom: 2px solid var(--ink);
   padding: 8px 0;
   margin-bottom: 14px;
+  border-bottom: 2px solid var(--ink);
 }
 
 .section-heading h2 {
-  font-size: 18px;
-  font-weight: 700;
   margin: 0;
+  font-size: 18px;
 }
 
 .section-heading span {
@@ -132,9 +75,7 @@ main {
   font-weight: 700;
 }
 
-/* ========================================
-   TYPE FILTERS AND COLOR LEGEND
-======================================== */
+/* FILTERS */
 
 .type-filters {
   display: flex;
@@ -143,33 +84,20 @@ main {
 }
 
 .type-filter {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
+  padding: 10px 16px;
   border: 1px solid var(--ink);
-  border-radius: 0;
   background: transparent;
-  padding: 9px 12px;
   font-family: var(--mono);
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 700;
   text-transform: uppercase;
-  transition:
-    background 0.15s ease,
-    box-shadow 0.15s ease;
 }
 
-.type-swatch {
-  display: none;
-}
-
-.type-filter:hover:not(.active) {
+.type-filter:hover {
   background: var(--filter-color);
 }
 
 .type-filter:first-child:hover {
-  background: var(--ink);
   color: var(--paper);
 }
 
@@ -178,145 +106,53 @@ main {
   color: var(--paper);
 }
 
-.type-filter.active .type-swatch {
-  border-color: var(--paper);
-}
-
-/* ========================================
-   TOOLBAR
-======================================== */
-
-.toolbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 12px;
-  padding: 14px 0;
-}
-
 .result-count {
+  margin: 20px 0;
   font-family: var(--mono);
-  font-size: 12px;
-  font-weight: 400;
+  font-size: 11px;
 }
 
-.toolbar-actions {
-  display: flex;
-  gap: 8px;
-}
-
-.toolbar select,
-.favorites-filter {
-  border: 1px solid var(--ink);
-  border-radius: 0;
-  background: transparent;
-  padding: 9px 12px;
-  font-family: var(--mono);
-  font-size: 12px;
-  text-transform: uppercase;
-}
-
-.favorites-filter.active {
-  background: var(--red);
-  color: var(--paper);
-  border-color: var(--red);
-}
-
-/* ========================================
-   POKEMON GRID
-======================================== */
+/* CARD GRID */
 
 .pokemon-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
-  gap: 16px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
 }
 
-/* ========================================
-   POKEMON CARD
-======================================== */
+/* POKEMON CARD */
 
 .pokemon-card {
-  background: var(--type-color);
-  color: var(--ink);
-  border: none;
-  padding: 16px;
-  overflow: hidden;
   display: flex;
   flex-direction: column;
-  min-width: 0;
-}
-
-.card-header {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+  padding: 30px;
 }
 
 .pokemon-id {
   font-family: var(--mono);
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 700;
 }
 
-/* ========================================
-   FAVORITE BUTTON
-======================================== */
-
-.favorite-button {
-  position: relative;
-  z-index: 3;
-  pointer-events: auto;
-  cursor: pointer;
-  background: transparent;
-  border: none;
-  color: var(--ink);
-  font-size: 28px;
-  line-height: 1;
-  padding: 0 3px;
-  transition: transform 0.2s ease;
-}
-
-.favorite-button:hover {
-  transform: scale(1.2);
-}
-
-.favorite-button[aria-pressed="true"] {
-  color: var(--paper);
-}
-
-/* ========================================
-   POKEMON ARTWORK
-======================================== */
+/* POKEMON IMAGE */
 
 .pokemon-image {
   position: relative;
-  height: 210px;
   display: flex;
   align-items: center;
   justify-content: center;
+  aspect-ratio: 1;
   isolation: isolate;
-  background: transparent;
-  overflow: visible;
 }
 
 .pokemon-image::before {
   content: "";
   position: absolute;
   width: 85%;
-  max-width: 220px;
   aspect-ratio: 1;
   background: var(--ink);
   border-radius: 50%;
   z-index: -1;
-  pointer-events: none;
-}
-
-.background-number {
-  display: none;
 }
 
 .pokemon-image img {
@@ -324,131 +160,105 @@ main {
   width: 100%;
   height: 100%;
   object-fit: contain;
-  padding: 8px 0;
-  background: transparent;
-  border-radius: 0;
-  transition: transform 0.3s ease;
+  padding: 8px;
+  transition: transform 0.25s ease;
 }
 
 .pokemon-card:hover .pokemon-image img {
-  transform: scale(1.08) rotate(-3deg);
+  transform: scale(1.05);
 }
 
-/* ========================================
-   POKEMON TYPOGRAPHY
-======================================== */
+/* POKEMON NAME */
 
 .pokemon-info {
-  margin-top: 6px;
-  margin-bottom: 12px;
-  display: flex;
-  flex-direction: column-reverse;
-  gap: 4px;
+  margin: 12px 0 18px;
 }
 
 .japanese-name {
   font-family: var(--japanese);
-  font-size: clamp(18px, 1.8vw, 28px);
+  font-size: 28px;
   font-weight: 900;
   letter-spacing: -0.05em;
   line-height: 1.3;
 }
 
 .pokemon-info h2 {
+  margin: 4px 0 0;
   font-size: 16px;
   font-weight: 700;
-  letter-spacing: -0.5px;
   text-transform: uppercase;
   overflow-wrap: anywhere;
-  margin: 0;
 }
 
-/* ========================================
-   POKEMON TYPE
-======================================== */
+/* POKEMON TYPE */
 
 .pokemon-type {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  padding-top: 12px;
   border-top: 2px solid var(--ink);
-  padding: 10px 0 0;
   font-family: var(--mono);
-  font-size: 11px;
+  font-size: 10px;
   text-transform: uppercase;
 }
 
-.pokemon-type strong {
-  color: var(--ink);
-}
-
-/* ========================================
-   STATISTICS
-======================================== */
+/* STATISTICS */
 
 .pokemon-stats {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
   margin-top: auto;
-  padding-top: 12px;
-}
-
-.stat {
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  gap: 4px;
+  padding-top: 18px;
 }
 
 .stat-heading {
   display: flex;
   justify-content: space-between;
-  align-items: center;
-}
-
-.stat-name,
-.stat-value {
+  margin-bottom: 5px;
   font-family: var(--mono);
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 700;
 }
 
-.stat-value {
-  text-align: right;
-  font-variant-numeric: tabular-nums;
+.stat-track {
+  width: 100%;
+  height: 16px;
+  background: rgba(25, 25, 23, 0.12);
 }
 
-.stat-chart {
-  display: block;
-  width: 100%;
-  height: auto;
-  color: var(--ink);
+.stat-fill {
+  height: 100%;
+  background: var(--ink);
+}
+
+/* Segmented appearance */
+
+.stat-track,
+.stat-fill {
+  --segment-mask: repeating-linear-gradient(
+    to right,
+    black 0,
+    black calc(5% - 1.5px),
+    transparent calc(5% - 1.5px),
+    transparent 5%
+  );
+}
+
+.stat-track {
+  mask-image: var(--segment-mask);
 }
 
 .stat-axis {
   display: flex;
   justify-content: space-between;
-  margin: 4px 0 0;
+  margin-top: -8px;
   font-family: var(--mono);
-  font-size: 10px;
-  opacity: 1;
+  font-size: 9px;
 }
 
-/* ========================================
-   EMPTY STATE
-======================================== */
-
-.empty-state {
-  padding: 80px 0;
-  text-align: center;
-  font-family: var(--mono);
-  font-size: 14px;
-}
-
-/* ========================================
-   FOOTER
-======================================== */
+/* FOOTER */
 
 .footer {
   display: flex;
@@ -459,41 +269,35 @@ main {
   padding: 20px 0;
   border-top: 4px solid var(--ink);
   font-family: var(--mono);
-  font-size: 11px;
+  font-size: 10px;
 }
 
-/* ========================================
-   LARGE DESKTOP
-======================================== */
+/* TABLET */
 
-@media (min-width: 1300px) {
+@media (max-width: 1199px) {
   main {
-    padding: 32px 64px;
+    padding: 24px 40px;
   }
 
   .pokemon-grid {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 20px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
-/* ========================================
-   TABLET
-======================================== */
+/* SMALL TABLET */
 
-@media (max-width: 900px) {
+@media (max-width: 899px) {
   main {
     padding: 24px;
   }
 
-  .hero h1 {
-    font-size: clamp(28px, 5.5vw, 50px);
+  .pokemon-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
   }
 }
 
-/* ========================================
-   MOBILE
-======================================== */
+/* MOBILE */
 
 @media (max-width: 600px) {
   main {
@@ -501,7 +305,7 @@ main {
   }
 
   .masthead {
-    padding: 10px 12px;
+    padding: 12px;
     font-size: 8px;
   }
 
@@ -510,59 +314,24 @@ main {
   }
 
   .hero {
-    grid-template-columns: 1fr;
     padding: 20px 0;
   }
 
   .hero h1 {
-    font-size: clamp(26px, 7vw, 42px);
-  }
-
-  .hero-graphic {
-    display: none;
-  }
-
-  .hero-eyebrow,
-  .hero-bottom {
-    font-size: 10px;
-  }
-
-  .controls {
-    margin-top: 16px;
+    font-size: clamp(24px, 8vw, 42px);
   }
 
   .type-filter {
-    padding: 8px;
-    font-size: 10px;
-    gap: 5px;
-  }
-
-  .type-swatch {
-    width: 8px;
-    height: 8px;
-  }
-
-  .result-count,
-  .toolbar select,
-  .favorites-filter {
+    padding: 8px 10px;
     font-size: 10px;
   }
 
   .pokemon-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
+    gap: 10px;
   }
 
   .pokemon-card {
     padding: 10px;
-  }
-
-  .pokemon-image {
-    height: 160px;
-  }
-
-  .pokemon-image::before {
-    max-width: 145px;
   }
 
   .japanese-name {
@@ -574,20 +343,15 @@ main {
   }
 
   .pokemon-id,
-  .pokemon-type {
+  .stat-heading {
     font-size: 10px;
   }
 
-  .pokemon-stats {
-    gap: 10px;
+  .stat-track {
+    height: 12px;
   }
 
-  .stat-name,
-  .stat-value {
-    font-size: 11px;
-  }
-
-  .stat-axis {
+  .footer {
     font-size: 9px;
   }
 }
@@ -598,19 +362,14 @@ main {
   }
 }
 
-/* ========================================
-   ACCESSIBILITY
-======================================== */
+/* ACCESSIBILITY */
 
 @media (prefers-reduced-motion: reduce) {
-  .pokemon-image img,
-  .favorite-button,
-  .type-filter {
+  .pokemon-image img {
     transition: none;
   }
 
-  .pokemon-card:hover .pokemon-image img,
-  .favorite-button:hover {
+  .pokemon-card:hover .pokemon-image img {
     transform: none;
   }
 }
