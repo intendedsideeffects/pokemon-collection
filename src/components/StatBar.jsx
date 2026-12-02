@@ -11,13 +11,13 @@ export default function StatBar({ label, value, max = 160 }) {
   return (
     <div className="stat">
       <div className="stat-heading">
-        <span className="stat-name">{label}</span>
-        <span className="stat-value">{value}</span>
+        <span>{label}</span>
+        <span>{value}</span>
       </div>
 
       <svg
-        viewBox={`0 0 ${chartWidth} ${barHeight}`}
         className="stat-chart"
+        viewBox={`0 0 ${chartWidth} ${barHeight}`}
         role="img"
         aria-label={`${label}: ${value} on a scale from 0 to ${max}`}
       >
@@ -30,16 +30,16 @@ export default function StatBar({ label, value, max = 160 }) {
             <g key={i}>
               <rect
                 x={x}
-                y="0"
+                y={0}
                 width={segmentWidth}
                 height={barHeight}
                 fill="currentColor"
-                opacity="0.15"
+                opacity={0.15}
               />
 
               <rect
                 x={x}
-                y="0"
+                y={0}
                 width={segmentWidth * fill}
                 height={barHeight}
                 fill="currentColor"
